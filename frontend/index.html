@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🤖 Local Chatbot</h1>
+                <p class="subtitle">Powered by Ollama • Running Locally</p>
+            </div>
+            <button id="healthBtn" class="health-btn" title="Check service health">
+                <span class="health-indicator"></span>
+            </button>
+        </header>
+
+        <!-- Chat Messages -->
+        <main class="chat-messages" id="chatMessages">
+            <div class="message system-message">
+                <p>👋 Welcome! I'm your local chatbot running on Ollama. All conversations are stored locally. How can I help you today?</p>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="input-area">
+            <form id="chatForm" class="chat-form">
+                <input
+                    type="text"
+                    id="messageInput"
+                    class="message-input"
+                    placeholder="Type your message here..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="sendBtn" class="send-btn">
+                    <span class="send-text">Send</span>
+                    <span class="send-icon">➤</span>
+                </button>
+            </form>
+            
+            <!-- Status -->
+            <div class="status-bar">
+                <span id="statusText" class="status-text">Ready</span>
+                <span id="typingIndicator" class="typing-indicator" style="display: none;">
+                    <span></span><span></span><span></span>
+                </span>
+            </div>
+        </footer>
+
+        <!-- Clear Data Button -->
+        <button id="clearBtn" class="clear-btn" title="Clear all chat history and data">
+            🗑️ Clear Data
+        </button>
+    </div>
+
+    <!-- Health Modal -->
+    <div id="healthModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>System Health</h2>
+                <button class="close-btn" id="closeHealthModal">&times;</button>
+            </div>
+            <div class="modal-body" id="healthDetails">
+                Loading...
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
